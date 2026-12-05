@@ -14,7 +14,7 @@ export const DEFAULT_RESUME = {
     email: 'jaytechnicals102@gmail.com',
     phone: '7291878311',
     github: 'https://github.com/Jaykansal',
-    website: 'https://your-portfolio.dev',
+    website: '',
     summary:
       'Product-minded Full-Stack MERN Engineer specializing in low-latency real-time web systems, interactive HTML5 Canvas/WebGL interfaces, and computer-vision-powered web apps. Proven track record shipping end-to-end Socket.IO collaborative platforms, cloud-backed React studios, and algorithmic problem solving in C++.',
   },
@@ -88,8 +88,8 @@ export const DEFAULT_RESUME = {
       ],
       architecture:
         'React 19 + Vite client runs MediaPipe WASM/WebGL inference locally at 60Hz, streaming normalized strokes over Socket.IO to an Express + Mongoose backend with JWT auth.',
-      github: 'https://github.com/your-username/aether-air-canvas',
-      live: 'http://localhost:5173',
+      github: '#',
+      live: '#',
     },
     {
       id: 'proj-2',
@@ -107,7 +107,7 @@ export const DEFAULT_RESUME = {
       ],
       architecture:
         'Express REST API + Socket.IO room namespace backed by MongoDB Atlas/local persistence and modular React workspace views.',
-      github: 'https://github.com/your-username/codesphere-platform',
+      github: '#',
       live: '#',
     },
     {
@@ -126,7 +126,7 @@ export const DEFAULT_RESUME = {
       ],
       architecture:
         'Event-driven Socket.IO state authority on Node.js with optimistic React player controls.',
-      github: 'https://github.com/your-username/yt-watch-party',
+      github: '#',
       live: '#',
     },
   ],

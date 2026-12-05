@@ -80,7 +80,15 @@ export default function App() {
       if (loadedResume.profile) {
         const profile = { ...loadedResume.profile };
         delete profile.linkedin;
-        return { ...loadedResume, profile };
+        if (profile.website === 'https://your-portfolio.dev') profile.website = '';
+        const projects = Array.isArray(loadedResume.projects)
+          ? loadedResume.projects.map((project) => ({
+              ...project,
+              github: project.github?.includes('github.com/your-username/') ? '#' : project.github,
+              live: project.live?.startsWith('http://localhost:') ? '#' : project.live,
+            }))
+          : loadedResume.projects;
+        return { ...loadedResume, profile, projects };
       }
       return loadedResume;
     } catch {
@@ -330,14 +338,16 @@ export default function App() {
                 >
                   <Github className="w-3.5 h-3.5" /> GitHub
                 </a>
-                <a
-                  href={resume.profile.website}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-xl border text-xs font-medium hover:opacity-80 print-reset ${t.pill}`}
-                >
-                  <Globe className="w-3.5 h-3.5" /> Web
-                </a>
+                {resume.profile.website && resume.profile.website !== '#' && (
+                  <a
+                    href={resume.profile.website}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-xl border text-xs font-medium hover:opacity-80 print-reset ${t.pill}`}
+                  >
+                    <Globe className="w-3.5 h-3.5" /> Web
+                  </a>
+                )}
               </div>
             </div>
           </div>

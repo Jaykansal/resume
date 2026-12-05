@@ -173,9 +173,9 @@ export default function App() {
   };
 
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${t.pageBg}`}>
+    <div className={`portfolio-shell theme-${themeKey} min-h-screen transition-colors duration-300 ${t.pageBg}`}>
       {/* Sticky Top Control Bar (hidden when printing PDF) */}
-      <header className="no-print sticky top-0 z-40 border-b border-slate-800/40 backdrop-blur-xl bg-slate-950/75 text-slate-100">
+      <header className="portfolio-header no-print sticky top-0 z-40 border-b border-slate-800/40 backdrop-blur-xl bg-slate-950/75 text-slate-100">
         <div className="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2.5">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -230,9 +230,9 @@ export default function App() {
       </header>
 
       {/* Main Resume Sheet */}
-      <main className="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+      <main className="portfolio-main relative z-10 max-w-6xl mx-auto px-4 py-7 sm:py-10 space-y-7">
         {/* Role-Fit Filter Bar */}
-        <div className="no-print flex flex-wrap items-center justify-between gap-3">
+        <div className="focus-bar no-print flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className={`text-xs font-medium mr-1 ${t.mutedText}`}>Recruiter Focus:</span>
             {ROLE_FILTERS.map((rf) => (
@@ -263,19 +263,28 @@ export default function App() {
         </div>
 
         {/* HERO IDENTITY SECTION */}
-        <section className={`rounded-3xl border p-6 sm:p-8 print-reset print-break-inside-avoid ${t.card}`}>
+        <section className={`hero-card portfolio-card rounded-3xl border p-6 sm:p-9 print-reset print-break-inside-avoid ${t.card}`}>
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div className="flex items-start gap-4 sm:gap-5">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-cyan-400 via-sky-500 to-fuchsia-600 flex items-center justify-center text-white font-heading font-extrabold text-2xl sm:text-3xl shadow-lg shrink-0">
-                {resume.profile.initials}
+              <div className="hero-avatar-shell shrink-0" aria-hidden="true">
+                <span className="hero-avatar-orbit hero-avatar-orbit-one" />
+                <span className="hero-avatar-orbit hero-avatar-orbit-two" />
+                <div className="hero-avatar rounded-2xl flex items-center justify-center text-white font-heading font-extrabold text-2xl sm:text-3xl">
+                  {resume.profile.initials}
+                </div>
               </div>
-              <div>
+              <div className="hero-copy min-w-0">
+                <p className="hero-eyebrow">
+                  <span className="signal-dot" />
+                  DIGITAL PRODUCT ENGINEER
+                  <span className="hero-edition">PORTFOLIO / 2026</span>
+                </p>
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <h1 className={`font-heading text-2xl sm:text-4xl font-extrabold tracking-tight print-text-dark ${t.headingText}`}>
+                  <h1 className={`hero-title font-heading text-2xl sm:text-4xl font-extrabold tracking-tight print-text-dark ${t.headingText}`}>
                     {resume.profile.name}
                   </h1>
-                  <span className={`no-print inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${t.accentBadge}`}>
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                  <span className={`availability-badge no-print inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${t.accentBadge}`}>
+                    <span className="signal-dot" />
                     {resume.profile.availability}
                   </span>
                 </div>
@@ -291,7 +300,7 @@ export default function App() {
             </div>
 
             {/* Contact Actions */}
-            <div className="flex flex-col gap-2 text-xs shrink-0 min-w-[230px]">
+            <div className="contact-panel flex flex-col gap-2 text-xs shrink-0 min-w-[230px]">
               <button
                 onClick={() => copyText('email', resume.profile.email)}
                 className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition-all cursor-pointer print-reset ${t.subCard}`}
@@ -353,9 +362,9 @@ export default function App() {
           </div>
 
           {/* 4 Impact Metrics */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6 pt-5 border-t border-slate-500/20">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-7 pt-6 border-t border-slate-500/20">
             {resume.metrics.map((m) => (
-              <div key={m.label} className={`rounded-2xl p-3.5 border print-reset ${t.subCard}`}>
+              <div key={m.label} className={`metric-card rounded-2xl p-4 border print-reset ${t.subCard}`}>
                 <div className={`font-heading text-xl sm:text-2xl font-extrabold ${t.accentText}`}>
                   {m.value}
                 </div>
@@ -367,7 +376,7 @@ export default function App() {
         </section>
 
         {/* INTERACTIVE SKILLS MATRIX */}
-        <section className={`rounded-3xl border p-6 print-reset print-break-inside-avoid ${t.card}`}>
+        <section className={`portfolio-card portfolio-section rounded-3xl border p-6 sm:p-7 print-reset print-break-inside-avoid ${t.card}`}>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-2">
               <Code2 className={`w-5 h-5 ${t.accentText}`} />
@@ -400,7 +409,7 @@ export default function App() {
                 <button
                   key={sk.name}
                   onClick={() => setActiveSkill((prev) => (prev === sk.name ? null : sk.name))}
-                  className={`text-left p-3 rounded-2xl border transition-all cursor-pointer print-reset ${
+                  className={`skill-card text-left p-3 rounded-2xl border transition-all cursor-pointer print-reset ${
                     isSelected
                       ? `${t.accentBadge} ring-2 ring-cyan-400/60`
                       : matchesRole
@@ -427,7 +436,7 @@ export default function App() {
         {/* EXPERIENCE & PROJECTS 2-COLUMN / STACK */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Experience Timeline */}
-          <section className={`lg:col-span-6 rounded-3xl border p-6 print-reset ${t.card}`}>
+          <section className={`portfolio-card portfolio-section lg:col-span-6 rounded-3xl border p-6 sm:p-7 print-reset ${t.card}`}>
             <div className="flex items-center gap-2 mb-4">
               <Briefcase className={`w-5 h-5 ${t.accentText}`} />
               <h2 className={`font-heading text-lg font-bold print-text-dark ${t.headingText}`}>
@@ -442,7 +451,7 @@ export default function App() {
                 return (
                   <div
                     key={exp.id}
-                    className={`rounded-2xl border p-4 transition-all print-reset print-break-inside-avoid ${
+                    className={`experience-card rounded-2xl border p-4 transition-all print-reset print-break-inside-avoid ${
                       highlighted ? `${t.subCard} ring-2 ring-cyan-400/60` : t.subCard
                     }`}
                   >
@@ -500,7 +509,7 @@ export default function App() {
           </section>
 
           {/* Featured Interactive Projects */}
-          <section className={`lg:col-span-6 rounded-3xl border p-6 print-reset ${t.card}`}>
+          <section className={`portfolio-card portfolio-section lg:col-span-6 rounded-3xl border p-6 sm:p-7 print-reset ${t.card}`}>
             <div className="flex items-center justify-between gap-2 mb-4">
               <div className="flex items-center gap-2">
                 <Layers className={`w-5 h-5 ${t.accentText}`} />
@@ -518,7 +527,7 @@ export default function App() {
                   <div
                     key={proj.id}
                     onClick={() => setSelectedProject(proj)}
-                    className={`group rounded-2xl border p-4 transition-all cursor-pointer print-reset print-break-inside-avoid ${
+                    className={`project-card group rounded-2xl border p-4 transition-all cursor-pointer print-reset print-break-inside-avoid ${
                       highlighted
                         ? `${t.subCard} ring-2 ring-cyan-400/60`
                         : `${t.subCard} hover:border-cyan-400/50`
@@ -561,7 +570,7 @@ export default function App() {
         </div>
 
         {/* EDUCATION & CERTIFICATIONS */}
-        <section className={`rounded-3xl border p-6 print-reset print-break-inside-avoid ${t.card}`}>
+        <section className={`portfolio-card portfolio-section rounded-3xl border p-6 sm:p-7 print-reset print-break-inside-avoid ${t.card}`}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <div className="flex items-center gap-2 mb-3">

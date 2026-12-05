@@ -136,6 +136,29 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  useEffect(() => {
+    const revealItems = document.querySelectorAll('.reveal-on-scroll');
+    if (!('IntersectionObserver' in window)) {
+      revealItems.forEach((item) => item.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -5% 0px' }
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
   const t = THEMES[themeKey] || THEMES.obsidian;
 
   const copyText = (field, text) => {
@@ -174,6 +197,20 @@ export default function App() {
 
   return (
     <div className={`portfolio-shell theme-${themeKey} min-h-screen transition-colors duration-300 ${t.pageBg}`}>
+      <div className="particle-field" aria-hidden="true">
+        {Array.from({ length: 9 }, (_, index) => (
+          <span
+            key={index}
+            className="ambient-particle"
+            style={{
+              left: `${(index * 37 + 9) % 100}%`,
+              top: `${(index * 29 + 12) % 100}%`,
+              animationDelay: `${index * -1.6}s`,
+              animationDuration: `${13 + (index % 5) * 2}s`,
+            }}
+          />
+        ))}
+      </div>
       {/* Sticky Top Control Bar (hidden when printing PDF) */}
       <header className="portfolio-header no-print sticky top-0 z-40 border-b border-slate-800/40 backdrop-blur-xl bg-slate-950/75 text-slate-100">
         <div className="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
@@ -232,7 +269,7 @@ export default function App() {
       {/* Main Resume Sheet */}
       <main className="portfolio-main relative z-10 max-w-6xl mx-auto px-4 py-7 sm:py-10 space-y-7">
         {/* Role-Fit Filter Bar */}
-        <div className="focus-bar no-print flex flex-wrap items-center justify-between gap-3">
+        <div className="focus-bar reveal-on-scroll no-print flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className={`text-xs font-medium mr-1 ${t.mutedText}`}>Recruiter Focus:</span>
             {ROLE_FILTERS.map((rf) => (
@@ -263,7 +300,7 @@ export default function App() {
         </div>
 
         {/* HERO IDENTITY SECTION */}
-        <section className={`hero-card portfolio-card rounded-3xl border p-6 sm:p-9 print-reset print-break-inside-avoid ${t.card}`}>
+        <section className={`hero-card portfolio-card reveal-on-scroll rounded-3xl border p-6 sm:p-9 print-reset print-break-inside-avoid ${t.card}`}>
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div className="flex items-start gap-4 sm:gap-5">
               <div className="hero-avatar-shell shrink-0" aria-hidden="true">
@@ -289,7 +326,7 @@ export default function App() {
                   </span>
                 </div>
 
-                <p className={`font-heading font-semibold text-base sm:text-lg mt-1 ${t.accentText}`}>
+                <p className={`role-line font-heading font-semibold text-base sm:text-lg mt-1 ${t.accentText}`}>
                   {(resume.profile.roles && resume.profile.roles[roleIdx]) || resume.profile.headline}
                 </p>
 
@@ -375,8 +412,22 @@ export default function App() {
           </div>
         </section>
 
+        <div className="tech-marquee no-print" aria-hidden="true">
+          <div className="tech-marquee-track">
+            {[...Array(2)].flatMap((_, repeat) =>
+              ['REACT', 'NODE.JS', 'REAL-TIME SYSTEMS', 'COMPUTER VISION', 'SOCKET.IO', 'CREATIVE CODE'].map(
+                (technology, index) => (
+                  <span className="tech-marquee-item" key={`${repeat}-${index}`}>
+                    <span className="marquee-spark">✳</span> {technology}
+                  </span>
+                )
+              )
+            )}
+          </div>
+        </div>
+
         {/* INTERACTIVE SKILLS MATRIX */}
-        <section className={`portfolio-card portfolio-section rounded-3xl border p-6 sm:p-7 print-reset print-break-inside-avoid ${t.card}`}>
+        <section className={`portfolio-card portfolio-section reveal-on-scroll rounded-3xl border p-6 sm:p-7 print-reset print-break-inside-avoid ${t.card}`}>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-2">
               <Code2 className={`w-5 h-5 ${t.accentText}`} />
@@ -423,7 +474,7 @@ export default function App() {
                   </div>
                   <div className="w-full h-1.5 rounded-full bg-slate-700/35 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-fuchsia-500 transition-all duration-500"
+                      className="skill-fill h-full rounded-full bg-gradient-to-r from-cyan-400 to-fuchsia-500 transition-all duration-500"
                       style={{ width: `${sk.level}%` }}
                     />
                   </div>
@@ -436,7 +487,7 @@ export default function App() {
         {/* EXPERIENCE & PROJECTS 2-COLUMN / STACK */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Experience Timeline */}
-          <section className={`portfolio-card portfolio-section lg:col-span-6 rounded-3xl border p-6 sm:p-7 print-reset ${t.card}`}>
+          <section className={`portfolio-card portfolio-section reveal-on-scroll lg:col-span-6 rounded-3xl border p-6 sm:p-7 print-reset ${t.card}`}>
             <div className="flex items-center gap-2 mb-4">
               <Briefcase className={`w-5 h-5 ${t.accentText}`} />
               <h2 className={`font-heading text-lg font-bold print-text-dark ${t.headingText}`}>
@@ -509,7 +560,7 @@ export default function App() {
           </section>
 
           {/* Featured Interactive Projects */}
-          <section className={`portfolio-card portfolio-section lg:col-span-6 rounded-3xl border p-6 sm:p-7 print-reset ${t.card}`}>
+          <section className={`portfolio-card portfolio-section reveal-on-scroll lg:col-span-6 rounded-3xl border p-6 sm:p-7 print-reset ${t.card}`}>
             <div className="flex items-center justify-between gap-2 mb-4">
               <div className="flex items-center gap-2">
                 <Layers className={`w-5 h-5 ${t.accentText}`} />
@@ -570,7 +621,7 @@ export default function App() {
         </div>
 
         {/* EDUCATION & CERTIFICATIONS */}
-        <section className={`portfolio-card portfolio-section rounded-3xl border p-6 sm:p-7 print-reset print-break-inside-avoid ${t.card}`}>
+        <section className={`portfolio-card portfolio-section reveal-on-scroll rounded-3xl border p-6 sm:p-7 print-reset print-break-inside-avoid ${t.card}`}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <div className="flex items-center gap-2 mb-3">

@@ -48,6 +48,7 @@
     linear-gradient(90deg, rgb(148 163 184 / 5%) 1px, transparent 1px);
   background-size: 58px 58px;
   mask-image: radial-gradient(ellipse at 50% 30%, #000 5%, transparent 85%);
+  animation: grid-drift 34s linear infinite;
 }
 
 .portfolio-shell::after {
@@ -59,6 +60,35 @@
   background: radial-gradient(circle, rgb(34 211 238 / 13%), transparent 68%);
   filter: blur(15px);
   animation: ambient-drift 16s ease-in-out infinite alternate;
+}
+
+.particle-field {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #a5f3fc;
+  box-shadow: 0 0 12px rgb(103 232 249 / 90%);
+  animation: particle-rise 14s linear infinite;
+}
+
+.ambient-particle:nth-child(3n) {
+  width: 4px;
+  height: 4px;
+  background: #d8b4fe;
+  box-shadow: 0 0 14px rgb(192 132 252 / 90%);
+}
+
+.ambient-particle:nth-child(3n + 1) {
+  animation-direction: reverse;
 }
 
 .theme-cyber {
@@ -86,29 +116,82 @@
 }
 
 .portfolio-header {
+  position: relative;
   border-color: rgb(148 163 184 / 13%);
   background: rgb(5 8 18 / 76%);
   box-shadow: 0 1px 0 rgb(255 255 255 / 3%);
 }
 
-.portfolio-main > * {
-  animation: rise-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+.portfolio-header::after {
+  position: absolute;
+  bottom: -1px;
+  left: -35%;
+  width: 30%;
+  height: 1px;
+  pointer-events: none;
+  content: '';
+  background: linear-gradient(90deg, transparent, #67e8f9, #c084fc, transparent);
+  animation: edge-sweep 11s ease-in-out infinite;
 }
 
-.portfolio-main > :nth-child(2) {
-  animation-delay: 80ms;
+.portfolio-header button {
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
-.portfolio-main > :nth-child(3) {
-  animation-delay: 150ms;
+.portfolio-header button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgb(34 211 238 / 12%);
 }
 
-.portfolio-main > :nth-child(4) {
-  animation-delay: 220ms;
+.reveal-on-scroll {
+  opacity: 0;
+  filter: blur(7px);
+  transform: translateY(36px) scale(0.985);
+  transition:
+    opacity 850ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 850ms ease,
+    transform 850ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.portfolio-main > :nth-child(5) {
-  animation-delay: 290ms;
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0) scale(1);
+}
+
+.reveal-on-scroll.is-visible .metric-card,
+.reveal-on-scroll.is-visible .skill-card,
+.reveal-on-scroll.is-visible .experience-card,
+.reveal-on-scroll.is-visible .project-card {
+  animation: card-arrive 720ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.reveal-on-scroll.is-visible .metric-card:nth-child(2),
+.reveal-on-scroll.is-visible .skill-card:nth-child(2),
+.reveal-on-scroll.is-visible .experience-card:nth-child(2),
+.reveal-on-scroll.is-visible .project-card:nth-child(2) {
+  animation-delay: 90ms;
+}
+
+.reveal-on-scroll.is-visible .metric-card:nth-child(3),
+.reveal-on-scroll.is-visible .skill-card:nth-child(3),
+.reveal-on-scroll.is-visible .project-card:nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.reveal-on-scroll.is-visible .metric-card:nth-child(4),
+.reveal-on-scroll.is-visible .skill-card:nth-child(4) {
+  animation-delay: 270ms;
+}
+
+.reveal-on-scroll.is-visible .skill-fill {
+  transform-origin: left center;
+  animation:
+    skill-grow 1150ms cubic-bezier(0.16, 1, 0.3, 1) both,
+    gradient-flow 3.6s linear infinite;
 }
 
 .focus-bar {
@@ -134,7 +217,11 @@
   pointer-events: none;
   content: '';
   opacity: 0.7;
-  background: linear-gradient(115deg, transparent 15%, rgb(34 211 238 / 4%) 48%, transparent 78%);
+  background:
+    radial-gradient(ellipse at 82% 18%, rgb(34 211 238 / 10%), transparent 30%),
+    linear-gradient(115deg, transparent 15%, rgb(34 211 238 / 7%) 48%, transparent 78%);
+  background-size: 160% 160%, 220% 100%;
+  animation: hologram-drift 12s ease-in-out infinite alternate;
 }
 
 .hero-card::after {
@@ -236,22 +323,48 @@
   line-height: 1;
   letter-spacing: -0.075em;
   color: transparent;
-  background: linear-gradient(105deg, #f8fafc 10%, #a5f3fc 58%, #d8b4fe 100%);
+  background: linear-gradient(105deg, #f8fafc 5%, #a5f3fc 36%, #d8b4fe 64%, #f8fafc 88%);
+  background-size: 220% 100%;
   background-clip: text;
   -webkit-background-clip: text;
+  animation: title-spectrum 7s ease-in-out infinite alternate;
+}
+
+.role-line {
+  transform-origin: left center;
+  animation: role-beacon 2.8s ease-in-out infinite;
 }
 
 .availability-badge {
   backdrop-filter: blur(12px);
+  animation: badge-breathe 4s ease-in-out infinite;
 }
 
 .contact-panel {
+  position: relative;
+  overflow: hidden;
   min-width: 15rem;
   padding: 0.8rem;
   border: 1px solid rgb(148 163 184 / 15%);
   border-radius: 1.25rem;
   background: rgb(2 6 23 / 34%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%);
+}
+
+.contact-panel::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  opacity: 0.36;
+  background: linear-gradient(115deg, transparent 22%, rgb(103 232 249 / 9%) 48%, transparent 72%);
+  background-size: 220% 100%;
+  animation: panel-sheen 8s ease-in-out infinite;
+}
+
+.contact-panel > * {
+  position: relative;
+  z-index: 1;
 }
 
 .contact-panel button,
@@ -306,6 +419,10 @@
   box-shadow: 0 22px 64px rgb(0 0 0 / 22%);
 }
 
+.portfolio-section.is-visible {
+  animation: section-flare 900ms ease-out;
+}
+
 .portfolio-section h2 {
   letter-spacing: -0.045em;
 }
@@ -330,6 +447,113 @@
   box-shadow: 0 14px 35px rgb(0 0 0 / 18%), 0 0 24px rgb(34 211 238 / 6%);
 }
 
+.metric-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-card::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  opacity: 0;
+  background: linear-gradient(110deg, transparent 28%, rgb(103 232 249 / 10%) 48%, transparent 68%);
+  background-size: 240% 100%;
+}
+
+.metric-card:hover::after {
+  opacity: 1;
+  animation: panel-sheen 900ms ease-out;
+}
+
+.metric-card > div:first-child {
+  animation: number-throb 3.8s ease-in-out infinite;
+}
+
+.metric-card:nth-child(2) > div:first-child {
+  animation-delay: 280ms;
+}
+
+.metric-card:nth-child(3) > div:first-child {
+  animation-delay: 560ms;
+}
+
+.metric-card:nth-child(4) > div:first-child {
+  animation-delay: 840ms;
+}
+
+.skill-fill {
+  background-size: 220% 100%;
+}
+
+.skill-card:hover .skill-fill {
+  filter: brightness(1.35);
+}
+
+.project-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.project-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  content: '';
+  opacity: 0;
+  background: radial-gradient(ellipse at var(--pointer-x, 50%) var(--pointer-y, 0%), rgb(34 211 238 / 15%), transparent 58%);
+  transition: opacity 240ms ease;
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+.project-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.tech-marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 0.75rem 0;
+  border-block: 1px solid rgb(148 163 184 / 14%);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-run 32s linear infinite;
+}
+
+.tech-marquee:hover .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+.tech-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding-inline: 1.15rem;
+  color: rgb(203 213 225 / 78%);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+
+.marquee-spark {
+  color: #67e8f9;
+  text-shadow: 0 0 14px rgb(103 232 249 / 75%);
+  animation: spark-spin 4s linear infinite;
+}
+
 .theme-swiss .hero-card {
   border-color: rgb(37 99 235 / 24%);
   background:
@@ -345,15 +569,12 @@
   color: #0369a1;
 }
 
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.theme-cyber .hero-title {
+  background-image: linear-gradient(105deg, #fdf4ff 5%, #f0abfc 36%, #c4b5fd 64%, #fdf4ff 88%);
+}
+
+.theme-cyber .hero-eyebrow {
+  color: #f0abfc;
 }
 
 @keyframes ambient-drift {
@@ -362,6 +583,132 @@
   }
   to {
     transform: translate3d(-12rem, 9rem, 0) scale(1.15);
+  }
+}
+
+@keyframes grid-drift {
+  to {
+    background-position: 58px 58px;
+  }
+}
+
+@keyframes particle-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.35);
+  }
+  18%, 72% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(28px, -150px, 0) scale(1.2);
+  }
+}
+
+@keyframes card-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes skill-grow {
+  from {
+    opacity: 0.45;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes gradient-flow {
+  to {
+    background-position: 220% 0;
+  }
+}
+
+@keyframes title-spectrum {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes role-beacon {
+  0%, 100% {
+    text-shadow: 0 0 0 rgb(34 211 238 / 0%);
+  }
+  50% {
+    text-shadow: 0 0 24px rgb(34 211 238 / 32%);
+  }
+}
+
+@keyframes badge-breathe {
+  0%, 100% {
+    box-shadow: 0 0 0 rgb(34 211 238 / 0%);
+  }
+  50% {
+    box-shadow: 0 0 22px rgb(34 211 238 / 14%);
+  }
+}
+
+@keyframes hologram-drift {
+  from {
+    background-position: 100% 0, 0% 50%;
+  }
+  to {
+    background-position: 0% 100%, 100% 50%;
+  }
+}
+
+@keyframes panel-sheen {
+  from {
+    background-position: 140% 0;
+  }
+  to {
+    background-position: -140% 0;
+  }
+}
+
+@keyframes number-throb {
+  0%, 100% {
+    text-shadow: 0 0 0 rgb(34 211 238 / 0%);
+  }
+  50% {
+    text-shadow: 0 0 22px rgb(34 211 238 / 26%);
+  }
+}
+
+@keyframes section-flare {
+  0% {
+    box-shadow: 0 0 0 rgb(34 211 238 / 0%);
+  }
+  45% {
+    box-shadow: 0 0 46px rgb(34 211 238 / 14%);
+  }
+  100% {
+    box-shadow: 0 0 0 rgb(34 211 238 / 0%);
+  }
+}
+
+@keyframes marquee-run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes spark-spin {
+  to {
+    transform: rotate(180deg);
   }
 }
 

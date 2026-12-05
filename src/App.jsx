@@ -4,7 +4,6 @@ import {
   Phone,
   MapPin,
   Github,
-  Linkedin,
   Globe,
   Copy,
   Check,
@@ -75,7 +74,15 @@ export default function App() {
   const [resume, setResume] = useState(() => {
     try {
       const saved = localStorage.getItem('aether_interactive_resume_v1');
-      return saved ? JSON.parse(saved) : DEFAULT_RESUME;
+      if (!saved) return DEFAULT_RESUME;
+
+      const loadedResume = JSON.parse(saved);
+      if (loadedResume.profile) {
+        const profile = { ...loadedResume.profile };
+        delete profile.linkedin;
+        return { ...loadedResume, profile };
+      }
+      return loadedResume;
     } catch {
       return DEFAULT_RESUME;
     }
@@ -322,14 +329,6 @@ export default function App() {
                   className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-xl border text-xs font-medium hover:opacity-80 print-reset ${t.pill}`}
                 >
                   <Github className="w-3.5 h-3.5" /> GitHub
-                </a>
-                <a
-                  href={resume.profile.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-xl border text-xs font-medium hover:opacity-80 print-reset ${t.pill}`}
-                >
-                  <Linkedin className="w-3.5 h-3.5" /> LinkedIn
                 </a>
                 <a
                   href={resume.profile.website}

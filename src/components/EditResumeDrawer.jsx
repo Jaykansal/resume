@@ -104,7 +104,6 @@ export default function EditResumeDrawer({ open, onClose, resume, onChange, onRe
                 ['email', 'Email Address'],
                 ['phone', 'Phone Number'],
                 ['github', 'GitHub URL'],
-                ['linkedin', 'LinkedIn URL'],
                 ['website', 'Portfolio Website URL'],
               ].map(([field, label]) => (
                 <div key={field}>

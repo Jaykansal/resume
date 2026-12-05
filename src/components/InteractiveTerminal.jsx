@@ -50,7 +50,7 @@ export default function InteractiveTerminal({
         { type: 'out', text: '  skills        — List technical stack & proficiency' },
         { type: 'out', text: '  projects      — Show featured engineering projects' },
         { type: 'out', text: '  experience    — Display work & studio timeline' },
-        { type: 'out', text: '  contact       — Print email, phone, GitHub & LinkedIn' },
+        { type: 'out', text: '  contact       — Print email, phone & GitHub' },
         { type: 'out', text: '  theme <name>  — Switch theme: obsidian | swiss | cyber' },
         { type: 'out', text: '  fit <role>    — Filter role fit: all | fullstack | frontend | backend | ai' },
         { type: 'out', text: '  pdf           — Open ATS-ready Print / Save PDF dialog' },
@@ -85,8 +85,7 @@ export default function InteractiveTerminal({
       lines.push(
         { type: 'out', text: `Email:    ${resume.profile.email}` },
         { type: 'out', text: `Phone:    ${resume.profile.phone}` },
-        { type: 'out', text: `GitHub:   ${resume.profile.github}` },
-        { type: 'out', text: `LinkedIn: ${resume.profile.linkedin}` }
+        { type: 'out', text: `GitHub:   ${resume.profile.github}` }
       );
     } else if (lower.startsWith('theme ')) {
       const t = lower.replace('theme ', '').trim();

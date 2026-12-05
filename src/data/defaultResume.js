@@ -14,7 +14,6 @@ export const DEFAULT_RESUME = {
     email: 'jaytechnicals102@gmail.com',
     phone: '7291878311',
     github: 'https://github.com/Jaykansal',
-    linkedin: 'https://www.linkedin.com/in/jay-kansal-4a523634b/',
     website: 'https://your-portfolio.dev',
     summary:
       'Product-minded Full-Stack MERN Engineer specializing in low-latency real-time web systems, interactive HTML5 Canvas/WebGL interfaces, and computer-vision-powered web apps. Proven track record shipping end-to-end Socket.IO collaborative platforms, cloud-backed React studios, and algorithmic problem solving in C++.',

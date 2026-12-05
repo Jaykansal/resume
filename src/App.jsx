@@ -28,37 +28,37 @@ import EditResumeDrawer from './components/EditResumeDrawer.jsx';
 
 const THEMES = {
   obsidian: {
-    name: 'Obsidian Pro',
-    pageBg: 'bg-[#060913] text-slate-100',
-    card: 'bg-slate-900/75 border-slate-800/90 text-slate-100',
-    subCard: 'bg-slate-950/70 border-slate-800/80',
-    accentText: 'text-cyan-400',
-    accentBadge: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30',
-    mutedText: 'text-slate-400',
-    headingText: 'text-white',
-    pill: 'bg-slate-800/90 text-slate-200 border-slate-700/80',
+    name: 'Mango Motion',
+    pageBg: 'bg-[#fff8e9] text-[#172554]',
+    card: 'bg-[#fffdf8] border-orange-200 text-[#172554]',
+    subCard: 'bg-orange-50 border-orange-200',
+    accentText: 'text-orange-600',
+    accentBadge: 'bg-orange-100 text-orange-800 border-orange-300',
+    mutedText: 'text-stone-600',
+    headingText: 'text-[#172554]',
+    pill: 'bg-amber-100 text-orange-900 border-orange-200',
   },
   swiss: {
-    name: 'Swiss Editorial',
-    pageBg: 'bg-slate-100 text-slate-900',
-    card: 'bg-white border-slate-200 text-slate-900 shadow-sm',
-    subCard: 'bg-slate-50 border-slate-200',
-    accentText: 'text-blue-600',
-    accentBadge: 'bg-blue-50 text-blue-700 border-blue-200',
-    mutedText: 'text-slate-500',
-    headingText: 'text-slate-950',
-    pill: 'bg-slate-100 text-slate-800 border-slate-200',
+    name: 'Cobalt Cut',
+    pageBg: 'bg-[#edf2ff] text-[#142044]',
+    card: 'bg-white border-indigo-200 text-[#142044]',
+    subCard: 'bg-indigo-50 border-indigo-200',
+    accentText: 'text-blue-700',
+    accentBadge: 'bg-blue-100 text-blue-800 border-blue-300',
+    mutedText: 'text-slate-600',
+    headingText: 'text-[#142044]',
+    pill: 'bg-indigo-100 text-indigo-900 border-indigo-200',
   },
   cyber: {
-    name: 'Cyber Glass',
-    pageBg: 'bg-[#090418] text-slate-100',
-    card: 'bg-[#120b29]/80 border-fuchsia-500/25 text-slate-100 glass-panel',
-    subCard: 'bg-[#0b061d]/80 border-purple-500/20',
-    accentText: 'text-fuchsia-400',
-    accentBadge: 'bg-fuchsia-500/15 text-fuchsia-200 border-fuchsia-400/35',
-    mutedText: 'text-slate-300',
-    headingText: 'text-white',
-    pill: 'bg-purple-950/70 text-purple-100 border-purple-500/30',
+    name: 'Acid Bloom',
+    pageBg: 'bg-[#1c1027] text-[#fff8dc]',
+    card: 'bg-[#291735]/90 border-fuchsia-400/30 text-[#fff8dc] glass-panel',
+    subCard: 'bg-[#21122e]/90 border-fuchsia-400/25',
+    accentText: 'text-lime-300',
+    accentBadge: 'bg-lime-300/15 text-lime-200 border-lime-300/40',
+    mutedText: 'text-fuchsia-100/75',
+    headingText: 'text-[#fff8dc]',
+    pill: 'bg-fuchsia-950/70 text-lime-100 border-fuchsia-400/30',
   },
 };
 
@@ -216,7 +216,7 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2.5">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-heading font-bold text-sm tracking-tight">Interactive Resume Studio</span>
+            <span className="font-heading font-bold text-sm tracking-tight">JAY KANSAL / DIGITAL PLAYGROUND</span>
             <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono-code bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
               <Target className="w-3 h-3" /> {matchScore}% Role Fit
             </span>
@@ -224,13 +224,13 @@ export default function App() {
 
           <div className="flex flex-wrap items-center gap-2">
             {/* Theme Switcher */}
-            <div className="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-800 text-xs">
+            <div className="theme-selector flex items-center p-1 rounded-xl text-xs">
               {Object.entries(THEMES).map(([k, v]) => (
                 <button
                   key={k}
                   onClick={() => setThemeKey(k)}
-                  className={`px-2.5 py-1 rounded-lg font-medium transition-all cursor-pointer ${
-                    themeKey === k ? 'bg-cyan-500/25 text-cyan-200' : 'text-slate-400 hover:text-white'
+                  className={`theme-choice px-2.5 py-1 rounded-lg font-medium transition-all cursor-pointer ${
+                    themeKey === k ? 'is-active' : ''
                   }`}
                 >
                   {v.name}
@@ -240,24 +240,24 @@ export default function App() {
 
             <button
               onClick={() => setTerminalOpen((o) => !o)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900 border border-slate-700 text-slate-200 hover:border-cyan-400/50 cursor-pointer"
+              className="control-button control-cli flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer"
               title="Open Interactive Recruiter CLI (Cmd/Ctrl + K)"
             >
-              <Terminal className="w-3.5 h-3.5 text-cyan-400" />
+              <Terminal className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">CLI</span>
             </button>
 
             <button
               onClick={() => setEditorOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900 border border-slate-700 text-slate-200 hover:border-fuchsia-400/50 cursor-pointer"
+              className="control-button control-edit flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer"
             >
-              <Edit3 className="w-3.5 h-3.5 text-fuchsia-400" />
+              <Edit3 className="w-3.5 h-3.5" />
               <span>Edit Info</span>
             </button>
 
             <button
               onClick={() => window.print()}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-400 to-sky-500 text-slate-950 hover:brightness-110 shadow cursor-pointer"
+              className="control-button control-print flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Download PDF</span>
@@ -300,7 +300,7 @@ export default function App() {
         </div>
 
         {/* HERO IDENTITY SECTION */}
-        <section className={`hero-card portfolio-card reveal-on-scroll rounded-3xl border p-6 sm:p-9 print-reset print-break-inside-avoid ${t.card}`}>
+        <section className={`hero-card portfolio-card rounded-3xl border p-6 sm:p-9 print-reset print-break-inside-avoid ${t.card}`}>
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div className="flex items-start gap-4 sm:gap-5">
               <div className="hero-avatar-shell shrink-0" aria-hidden="true">

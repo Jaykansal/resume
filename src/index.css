@@ -807,6 +807,544 @@
   }
 }
 
+.theme-obsidian {
+  --paper: #fff7e8;
+  --panel: #fffdf8;
+  --ink: #172554;
+  --muted: #625b53;
+  --accent: #ea580c;
+  --accent-alt: #db2777;
+  --line: #fed7aa;
+  --glow: rgb(249 115 22 / 22%);
+}
+
+.theme-swiss {
+  --paper: #eaf0ff;
+  --panel: #ffffff;
+  --ink: #142044;
+  --muted: #526079;
+  --accent: #2563eb;
+  --accent-alt: #e11d48;
+  --line: #c7d2fe;
+  --glow: rgb(37 99 235 / 22%);
+}
+
+.theme-cyber {
+  --paper: #1c1027;
+  --panel: #291735;
+  --ink: #fff8dc;
+  --muted: #e9cde8;
+  --accent: #d9ff43;
+  --accent-alt: #ff4d9d;
+  --line: #633052;
+  --glow: rgb(217 255 67 / 22%);
+}
+
+.portfolio-shell {
+  overflow: clip;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 92% 8%, color-mix(in srgb, var(--accent-alt) 17%, transparent), transparent 34%),
+    radial-gradient(ellipse at 6% 38%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 36%);
+  transition: background-color 700ms ease, color 500ms ease;
+}
+
+.portfolio-shell::before {
+  opacity: 0.42;
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--accent) 20%, transparent) 1px, transparent 1.5px),
+    radial-gradient(color-mix(in srgb, var(--accent-alt) 17%, transparent) 1px, transparent 1.5px);
+  background-position: 0 0, 29px 31px;
+  background-size: 58px 58px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 4%, transparent 82%);
+  animation: confetti-drift 28s linear infinite;
+}
+
+.portfolio-shell::after {
+  top: 5%;
+  right: -14rem;
+  width: 30rem;
+  height: 30rem;
+  background:
+    radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--accent-alt) 75%, transparent) 0 2%, transparent 3%),
+    radial-gradient(circle, color-mix(in srgb, var(--accent) 20%, transparent), transparent 68%);
+  filter: blur(1px);
+  animation: sun-wander 19s ease-in-out infinite alternate;
+}
+
+.portfolio-shell.theme-cyber::after {
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 17%, transparent), transparent 68%);
+}
+
+.particle-field {
+  z-index: 1;
+}
+
+.ambient-particle {
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--glow);
+  animation-name: confetti-float;
+}
+
+.ambient-particle:nth-child(3n) {
+  width: 7px;
+  height: 7px;
+  background: var(--accent-alt);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent-alt) 45%, transparent);
+}
+
+.ambient-particle:nth-child(3n + 1) {
+  border-radius: 1px;
+}
+
+.portfolio-header {
+  border-color: color-mix(in srgb, var(--accent) 18%, transparent);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  color: var(--ink);
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--ink) 8%, transparent);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+
+.portfolio-header::after {
+  left: -48%;
+  width: 42%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-alt), transparent);
+  animation-duration: 6s;
+}
+
+.portfolio-header span[class*="bg-cyan-500"] {
+  border-color: color-mix(in srgb, var(--accent) 36%, transparent);
+  background: color-mix(in srgb, var(--accent) 13%, var(--panel));
+}
+
+.theme-selector {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 86%, var(--paper));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 68%);
+}
+
+.theme-choice {
+  color: var(--muted);
+}
+
+.theme-choice:hover,
+.theme-choice.is-active {
+  color: var(--ink);
+}
+
+.theme-choice.is-active {
+  background: var(--accent);
+  box-shadow: 0 4px 14px var(--glow);
+  animation: choice-pop 420ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.theme-cyber .theme-choice.is-active {
+  color: #1c1027;
+}
+
+.control-button {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--ink) 12%, transparent);
+  transition: transform 200ms ease, box-shadow 200ms ease, background 300ms ease;
+}
+
+.control-button:hover {
+  transform: translateY(-3px) rotate(-1deg);
+  box-shadow: 0 7px 0 color-mix(in srgb, var(--ink) 12%, transparent), 0 10px 24px var(--glow);
+}
+
+.control-cli svg {
+  color: var(--accent);
+}
+
+.control-edit svg {
+  color: var(--accent-alt);
+}
+
+.control-print {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 62%, var(--ink));
+}
+
+.theme-cyber .control-print {
+  color: #1c1027;
+}
+
+.hero-card {
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  border-radius: 2rem;
+  background:
+    linear-gradient(112deg, var(--panel) 0 68%, color-mix(in srgb, var(--accent) 9%, var(--panel)) 100%);
+  box-shadow:
+    12px 12px 0 color-mix(in srgb, var(--accent-alt) 13%, transparent),
+    0 24px 60px color-mix(in srgb, var(--ink) 11%, transparent);
+  animation: poster-arrive 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hero-card::before {
+  inset: auto -4rem -7rem auto;
+  width: 24rem;
+  height: 24rem;
+  border: 1px solid color-mix(in srgb, var(--accent-alt) 28%, transparent);
+  border-radius: 50%;
+  opacity: 0.7;
+  background:
+    radial-gradient(circle at center, transparent 0 38%, color-mix(in srgb, var(--accent) 12%, transparent) 39% 40%, transparent 41%),
+    repeating-conic-gradient(from 6deg, transparent 0 13deg, color-mix(in srgb, var(--accent-alt) 18%, transparent) 14deg 15deg, transparent 16deg 30deg);
+  animation: record-spin 38s linear infinite;
+}
+
+.hero-card::after {
+  left: -60%;
+  width: 50%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-alt), transparent);
+  animation-duration: 5s;
+}
+
+.hero-avatar {
+  border: 2px solid var(--panel);
+  border-radius: 1.2rem;
+  background: linear-gradient(145deg, var(--accent), var(--accent-alt));
+  box-shadow: 5px 5px 0 color-mix(in srgb, var(--ink) 18%, transparent), 0 0 32px var(--glow);
+  animation: avatar-jump 4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.hero-avatar-orbit {
+  width: 5.5rem;
+  height: 5.5rem;
+  border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 50%;
+  animation: orbit-spin 10s linear infinite;
+}
+
+.hero-avatar-orbit-one {
+  border-top-color: var(--accent-alt);
+  border-bottom-color: transparent;
+}
+
+.hero-avatar-orbit-two {
+  width: 6.1rem;
+  height: 6.1rem;
+  border-color: color-mix(in srgb, var(--accent-alt) 48%, transparent);
+  border-style: dotted;
+  animation-duration: 18s;
+}
+
+.hero-eyebrow {
+  color: var(--accent);
+}
+
+.signal-dot {
+  background: var(--accent-alt);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent-alt) 75%, transparent);
+}
+
+.hero-title {
+  background-image: linear-gradient(100deg, var(--ink) 0%, var(--accent) 42%, var(--accent-alt) 72%, var(--ink) 100%);
+  background-size: 250% auto;
+  animation: title-spectrum 4.5s ease-in-out infinite alternate;
+}
+
+.role-line {
+  color: var(--accent);
+  animation: role-pop 3.2s ease-in-out infinite;
+}
+
+.availability-badge {
+  animation: badge-bounce 3.4s ease-in-out infinite;
+}
+
+.contact-panel {
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: color-mix(in srgb, var(--paper) 72%, var(--panel));
+}
+
+.contact-panel::before {
+  background: linear-gradient(115deg, transparent 12%, color-mix(in srgb, var(--accent-alt) 16%, transparent) 48%, transparent 82%);
+  animation-duration: 4.5s;
+}
+
+.portfolio-card {
+  border-color: var(--line);
+  border-radius: 1.65rem;
+  background: var(--panel);
+  box-shadow: 7px 7px 0 color-mix(in srgb, var(--accent) 11%, transparent);
+  backdrop-filter: blur(14px);
+  transition:
+    transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 280ms ease,
+    box-shadow 280ms ease,
+    background-color 500ms ease;
+}
+
+.portfolio-section:hover {
+  transform: translateY(-5px) rotate(-0.2deg);
+  border-color: var(--accent);
+  box-shadow: 10px 12px 0 color-mix(in srgb, var(--accent-alt) 17%, transparent);
+}
+
+.portfolio-section.is-visible {
+  animation: section-pop 800ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.metric-card,
+.skill-card,
+.experience-card,
+.project-card {
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--panel) 82%, var(--paper));
+}
+
+.metric-card {
+  border-radius: 1.2rem;
+}
+
+.metric-card:nth-child(odd) {
+  transform: rotate(-1deg);
+}
+
+.metric-card:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+.metric-card:hover,
+.skill-card:hover,
+.experience-card:hover,
+.project-card:hover {
+  transform: translateY(-5px) rotate(0deg) scale(1.015);
+  border-color: var(--accent);
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--accent) 17%, transparent);
+}
+
+.metric-card > div:first-child {
+  color: var(--accent);
+  animation: number-throb 2.8s ease-in-out infinite;
+}
+
+.skill-card {
+  border-radius: 1.1rem;
+}
+
+.skill-fill {
+  background-image: linear-gradient(90deg, var(--accent), var(--accent-alt), var(--accent));
+  background-size: 200% 100%;
+}
+
+.project-card {
+  border-radius: 1.15rem;
+}
+
+.project-card::before {
+  background: radial-gradient(ellipse at var(--pointer-x, 50%) var(--pointer-y, 0%), color-mix(in srgb, var(--accent-alt) 18%, transparent), transparent 62%);
+}
+
+.tech-marquee {
+  border-color: color-mix(in srgb, var(--accent-alt) 35%, var(--line));
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+.tech-marquee-track {
+  animation-duration: 19s;
+}
+
+.tech-marquee-item {
+  color: var(--ink);
+}
+
+.marquee-spark {
+  color: var(--accent-alt);
+  text-shadow: 0 0 14px color-mix(in srgb, var(--accent-alt) 60%, transparent);
+  animation: spark-spin 2.4s linear infinite;
+}
+
+.theme-obsidian .hero-card,
+.theme-swiss .hero-card,
+.theme-cyber .hero-card {
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
+  background:
+    linear-gradient(112deg, var(--panel) 0 68%, color-mix(in srgb, var(--accent) 9%, var(--panel)) 100%);
+}
+
+.theme-obsidian .portfolio-card,
+.theme-swiss .portfolio-card,
+.theme-cyber .portfolio-card {
+  border-color: var(--line);
+  background: var(--panel);
+}
+
+.theme-cyber .metric-card,
+.theme-cyber .skill-card,
+.theme-cyber .experience-card,
+.theme-cyber .project-card {
+  background: color-mix(in srgb, var(--panel) 88%, var(--paper));
+}
+
+.theme-obsidian .text-cyan-400,
+.theme-obsidian .text-cyan-300,
+.theme-obsidian .text-fuchsia-400,
+.theme-obsidian .text-rose-400,
+.theme-swiss .text-cyan-400,
+.theme-swiss .text-cyan-300,
+.theme-swiss .text-fuchsia-400,
+.theme-swiss .text-rose-400,
+.theme-cyber .text-cyan-400,
+.theme-cyber .text-cyan-300,
+.theme-cyber .text-fuchsia-400,
+.theme-cyber .text-rose-400 {
+  color: var(--accent) !important;
+}
+
+.theme-obsidian .text-slate-300,
+.theme-obsidian .text-slate-200 {
+  color: #48443f !important;
+}
+
+.theme-cyber .text-slate-300,
+.theme-cyber .text-slate-200 {
+  color: #ead9ed !important;
+}
+
+.theme-obsidian .ring-cyan-400\/60,
+.theme-swiss .ring-cyan-400\/60,
+.theme-cyber .ring-cyan-400\/60 {
+  --tw-ring-color: var(--accent) !important;
+}
+
+.portfolio-shell button,
+.portfolio-shell a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.portfolio-shell button:focus-visible,
+.portfolio-shell a:focus-visible {
+  outline: 3px solid var(--accent-alt);
+  outline-offset: 3px;
+}
+
+@keyframes confetti-drift {
+  to {
+    background-position: 116px 58px, -29px 89px;
+  }
+}
+
+@keyframes sun-wander {
+  from {
+    transform: translate3d(0, -2rem, 0) rotate(0deg) scale(0.85);
+  }
+  to {
+    transform: translate3d(-18rem, 15rem, 0) rotate(32deg) scale(1.2);
+  }
+}
+
+@keyframes confetti-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) rotate(0deg) scale(0.4);
+  }
+  22%, 72% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(45px, -200px, 0) rotate(210deg) scale(1.3);
+  }
+}
+
+@keyframes poster-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(28px) rotate(1.5deg) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes record-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes avatar-jump {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(5deg);
+  }
+}
+
+@keyframes role-pop {
+  0%, 100% {
+    transform: translateX(0);
+    text-shadow: 0 0 0 transparent;
+  }
+  50% {
+    transform: translateX(5px);
+    text-shadow: 0 4px 18px var(--glow);
+  }
+}
+
+@keyframes badge-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes section-pop {
+  0% {
+    box-shadow: 0 0 0 transparent;
+  }
+  45% {
+    box-shadow: 0 0 42px var(--glow);
+  }
+  100% {
+    box-shadow: 7px 7px 0 color-mix(in srgb, var(--accent) 11%, transparent);
+  }
+}
+
+@keyframes choice-pop {
+  from {
+    transform: scale(0.9);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-card {
+    border-radius: 1.6rem;
+    box-shadow: 7px 8px 0 color-mix(in srgb, var(--accent-alt) 13%, transparent);
+  }
+
+  .hero-card::before {
+    right: -12rem;
+    bottom: -5rem;
+    width: 20rem;
+    height: 20rem;
+  }
+
+  .portfolio-section:hover {
+    transform: translateY(-2px);
+  }
+}
+
 /* Crisp ATS-Friendly Print / PDF Export Styling */
 @media print {
   @page {
